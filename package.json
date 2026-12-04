@@ -31,7 +31,7 @@
     "@fortawesome/pro-solid-svg-icons": "^7.3.1",
     "@material/material-color-utilities": "^0.4.0",
     "core-js": "^3.51.0",
-    "dav-js": "git+https://github.com/dav-apps/dav-js.git#v3.3",
+    "dav-js": "git+https://github.com/dav-apps/dav-js.git#v3.4",
     "dav-ui-components": "git+https://github.com/dav-apps/dav-ui-components.git#v1.23",
     "localforage": "^1.10.0",
     "luxon": "^3.7.2",
