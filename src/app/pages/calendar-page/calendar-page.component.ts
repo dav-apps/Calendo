@@ -1,4 +1,10 @@
-import { Component, ViewChild, ElementRef, HostListener } from "@angular/core"
+import {
+	Component,
+	ViewChild,
+	ElementRef,
+	HostListener,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { Router, ActivatedRoute } from "@angular/router"
 import { DateTime } from "luxon"
 import { DataService } from "src/app/services/data-service"
@@ -16,6 +22,7 @@ import { monthLabelFormat } from "src/app/constants"
 @Component({
 	templateUrl: "./calendar-page.component.html",
 	styleUrl: "./calendar-page.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class CalendarPageComponent {

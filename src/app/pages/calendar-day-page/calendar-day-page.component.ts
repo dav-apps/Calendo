@@ -1,4 +1,10 @@
-import { Component, ViewChild, ElementRef, HostListener } from "@angular/core"
+import {
+	Component,
+	ViewChild,
+	ElementRef,
+	HostListener,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { Location } from "@angular/common"
 import { Router, ActivatedRoute } from "@angular/router"
 import { DateTime } from "luxon"
@@ -34,6 +40,7 @@ import { nameMaxLength } from "src/app/constants"
 @Component({
 	templateUrl: "./calendar-day-page.component.html",
 	styleUrl: "./calendar-day-page.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class CalendarDayPageComponent {

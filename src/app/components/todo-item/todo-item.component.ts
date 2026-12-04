@@ -1,4 +1,10 @@
-import { Component, Input, Output, EventEmitter } from "@angular/core"
+import {
+	Component,
+	Input,
+	Output,
+	EventEmitter,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { trigger, state, style, animate, transition } from "@angular/animations"
 import { faTimes } from "@fortawesome/pro-light-svg-icons"
 import { Todo } from "src/app/models/Todo"
@@ -28,6 +34,7 @@ import { DataService } from "src/app/services/data-service"
 			transition("visible => hidden", [animate("200ms 0s ease-in-out")])
 		])
 	],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TodoItemComponent {

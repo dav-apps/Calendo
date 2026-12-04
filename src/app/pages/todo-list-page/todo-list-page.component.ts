@@ -1,4 +1,10 @@
-import { Component, ViewChild, ElementRef, HostListener } from "@angular/core"
+import {
+	Component,
+	ViewChild,
+	ElementRef,
+	HostListener,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { ActivatedRoute } from "@angular/router"
 import { Location } from "@angular/common"
 import { DateTime } from "luxon"
@@ -23,6 +29,7 @@ import { nameMaxLength } from "src/app/constants"
 @Component({
 	templateUrl: "./todo-list-page.component.html",
 	styleUrl: "./todo-list-page.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TodoListPageComponent {

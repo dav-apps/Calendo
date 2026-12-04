@@ -4,7 +4,8 @@ import {
 	Output,
 	ViewChild,
 	ElementRef,
-	EventEmitter
+	EventEmitter,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import { DateTime } from "luxon"
 import { faPlus } from "@fortawesome/pro-light-svg-icons"
@@ -18,6 +19,7 @@ import { TodoDialogEventData } from "src/app/types"
 	selector: "calendo-todo-dialog",
 	templateUrl: "./todo-dialog.component.html",
 	styleUrl: "./todo-dialog.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TodoDialogComponent {

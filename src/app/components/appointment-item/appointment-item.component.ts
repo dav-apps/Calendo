@@ -4,7 +4,8 @@ import {
 	Output,
 	EventEmitter,
 	KeyValueDiffer,
-	KeyValueDiffers
+	KeyValueDiffers,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import { DateTime } from "luxon"
 import {
@@ -19,6 +20,7 @@ import { environment } from "src/environments/environment"
 	selector: "calendo-appointment-item",
 	templateUrl: "./appointment-item.component.html",
 	styleUrl: "./appointment-item.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class AppointmentItemComponent {

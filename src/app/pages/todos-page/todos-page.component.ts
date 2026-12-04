@@ -1,4 +1,10 @@
-import { Component, ElementRef, ViewChild, HostListener } from "@angular/core"
+import {
+	Component,
+	ElementRef,
+	ViewChild,
+	HostListener,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { Router } from "@angular/router"
 import { trigger, state, style, animate, transition } from "@angular/animations"
 import { DateTime } from "luxon"
@@ -42,6 +48,7 @@ import { nameMaxLength } from "src/app/constants"
 			transition("visible => hidden", [animate("200ms 0s ease-in-out")])
 		])
 	],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TodosPageComponent {

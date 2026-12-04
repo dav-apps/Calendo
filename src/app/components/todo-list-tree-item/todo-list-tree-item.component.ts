@@ -4,7 +4,8 @@ import {
 	Output,
 	EventEmitter,
 	ViewChild,
-	ElementRef
+	ElementRef,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import {
 	faEllipsis,
@@ -18,6 +19,7 @@ import { TodoList } from "src/app/models/TodoList"
 	selector: "calendo-todo-list-tree-item",
 	templateUrl: "./todo-list-tree-item.component.html",
 	styleUrl: "./todo-list-tree-item.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TodoListTreeItemComponent {

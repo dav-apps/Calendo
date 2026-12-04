@@ -1,4 +1,10 @@
-import { Component, ViewChild, ElementRef, HostListener } from "@angular/core"
+import {
+	Component,
+	ViewChild,
+	ElementRef,
+	HostListener,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { Router, ActivatedRoute, NavigationStart } from "@angular/router"
 import {
 	faCircleUser as faCircleUserSolid,
@@ -32,6 +38,7 @@ import {
 	selector: "app-root",
 	templateUrl: "./app.component.html",
 	styleUrl: "./app.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class AppComponent {

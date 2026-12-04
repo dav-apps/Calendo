@@ -3,7 +3,8 @@ import {
 	Output,
 	ViewChild,
 	ElementRef,
-	EventEmitter
+	EventEmitter,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import { Dialog } from "dav-ui-components"
 import { LocalizationService } from "src/app/services/localization-service"
@@ -11,6 +12,7 @@ import { LocalizationService } from "src/app/services/localization-service"
 @Component({
 	selector: "calendo-delete-appointment-dialog",
 	templateUrl: "./delete-appointment-dialog.component.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class DeleteAppointmentDialogComponent {

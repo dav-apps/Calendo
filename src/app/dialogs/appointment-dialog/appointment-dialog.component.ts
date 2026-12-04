@@ -4,7 +4,8 @@ import {
 	Output,
 	ViewChild,
 	ElementRef,
-	EventEmitter
+	EventEmitter,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import { DateTime } from "luxon"
 import { Dialog, DropdownOption, DropdownOptionType } from "dav-ui-components"
@@ -17,6 +18,7 @@ import { AppointmentDialogEventData } from "src/app/types"
 	selector: "calendo-appointment-dialog",
 	templateUrl: "./appointment-dialog.component.html",
 	styleUrl: "./appointment-dialog.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class AppointmentDialogComponent {

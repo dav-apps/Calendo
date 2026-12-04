@@ -44,33 +44,39 @@
 				Copyright &copy; {{ year }} by dav
 			</p>
 
-			<div class="search-update-container" *ngIf="searchForUpdates">
-				<dav-progress-ring size="16"></dav-progress-ring>
-				<p>{{ updateMessage }}</p>
-			</div>
+			@if (searchForUpdates) {
+				<div class="search-update-container">
+					<dav-progress-ring size="16"></dav-progress-ring>
+					<p>{{ updateMessage }}</p>
+				</div>
+			}
 
-			<div
-				class="no-update-container"
-				[ngClass]="hideNoUpdateAvailable ? 'slide-down-out' : ''"
-				*ngIf="noUpdateAvailable"
-			>
-				<fa-icon [icon]="faCheck"></fa-icon>
-				<p>{{ locale.noUpdateAvailable }}</p>
-			</div>
+			@if (noUpdateAvailable) {
+				<div
+					class="no-update-container"
+					[ngClass]="hideNoUpdateAvailable ? 'slide-down-out' : ''"
+				>
+					<fa-icon [icon]="faCheck"></fa-icon>
+					<p>{{ locale.noUpdateAvailable }}</p>
+				</div>
+			}
 
-			<div class="update-error-container" *ngIf="updateError">
-				<p>{{ locale.updateError }}</p>
-			</div>
+			@if (updateError) {
+				<div class="update-error-container">
+					<p>{{ locale.updateError }}</p>
+				</div>
+			}
 
-			<dav-button
-				class="activate-update-button"
-				size="small"
-				outline
-				(click)="activateUpdate()"
-				*ngIf="dataService.updateInstalled"
-			>
-				{{ locale.activateUpdate }}
-			</dav-button>
+			@if (dataService.updateInstalled) {
+				<dav-button
+					class="activate-update-button"
+					size="small"
+					outline
+					(click)="activateUpdate()"
+				>
+					{{ locale.activateUpdate }}
+				</dav-button>
+			}
 		</div>
 	</div>
 </div>

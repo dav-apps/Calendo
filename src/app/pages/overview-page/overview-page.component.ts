@@ -1,4 +1,10 @@
-import { Component, ViewChild, ElementRef, HostListener } from "@angular/core"
+import {
+	Component,
+	ViewChild,
+	ElementRef,
+	HostListener,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { Router } from "@angular/router"
 import { DateTime } from "luxon"
 import {
@@ -38,6 +44,7 @@ import { nameMaxLength } from "src/app/constants"
 @Component({
 	templateUrl: "./overview-page.component.html",
 	styleUrl: "./overview-page.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class OverviewPageComponent {

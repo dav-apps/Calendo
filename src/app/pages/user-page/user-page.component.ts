@@ -1,4 +1,4 @@
-import { Component, ViewChild } from "@angular/core"
+import { Component, ViewChild, ChangeDetectionStrategy } from "@angular/core"
 import { faRotate, faLock, faBellRing } from "@fortawesome/pro-light-svg-icons"
 import { Dav } from "dav-js"
 import { LogoutDialogComponent } from "src/app/dialogs/logout-dialog/logout-dialog.component"
@@ -10,6 +10,7 @@ import { environment } from "src/environments/environment"
 @Component({
 	templateUrl: "./user-page.component.html",
 	styleUrl: "./user-page.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class UserPageComponent {

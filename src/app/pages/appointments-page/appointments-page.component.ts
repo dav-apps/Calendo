@@ -1,4 +1,10 @@
-import { Component, ViewChild, ElementRef, HostListener } from "@angular/core"
+import {
+	Component,
+	ViewChild,
+	ElementRef,
+	HostListener,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { Router } from "@angular/router"
 import { DateTime } from "luxon"
 import { faEdit, faTrash, faArrowRight } from "@fortawesome/pro-light-svg-icons"
@@ -21,6 +27,7 @@ import { nameMaxLength } from "src/app/constants"
 @Component({
 	templateUrl: "./appointments-page.component.html",
 	styleUrl: "./appointments-page.component.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class AppointmentsPageComponent {

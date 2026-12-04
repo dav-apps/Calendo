@@ -1,4 +1,4 @@
-import { enableProdMode } from "@angular/core"
+import { enableProdMode, provideZoneChangeDetection } from "@angular/core"
 import { platformBrowserDynamic } from "@angular/platform-browser-dynamic"
 import { Environment } from "dav-js"
 
@@ -10,5 +10,7 @@ if (environment.environment == Environment.Production) {
 }
 
 platformBrowserDynamic()
-	.bootstrapModule(AppModule)
+	.bootstrapModule(AppModule, {
+		applicationProviders: [provideZoneChangeDetection()]
+	})
 	.catch(err => console.log(err))
