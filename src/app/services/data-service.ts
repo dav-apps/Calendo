@@ -180,6 +180,100 @@ export class DataService {
 		return appointments
 	}
 
+	/**
+	 * Returns a numeric key identifying the calendar day of the given date,
+	 * e.g. 20261204 for 2026-12-04
+	 */
+	getDayKey(date: DateTime): number {
+		return date.year * 10000 + date.month * 100 + date.day
+	}
+
+	/**
+	 * Groups all appointments by day in a single pass.
+	 * Use this instead of calling getAppointmentsOfDay for many days.
+	 */
+	getAppointmentsByDay(): Map<number, Appointment[]> {
+		let result = new Map<number, Appointment[]>()
+
+		for (let appointment of this.allAppointments) {
+			if (appointment.start == null) continue
+
+			let key = this.getDayKey(DateTime.fromSeconds(appointment.start))
+			let appointments = result.get(key)
+
+			if (appointments == null) {
+				result.set(key, [appointment])
+			} else {
+				appointments.push(appointment)
+			}
+		}
+
+		for (let appointments of result.values()) {
+			sortAppointments(appointments)
+		}
+
+		return result
+	}
+
+	/**
+	 * Groups all todos by day in a single pass.
+	 * Use this instead of calling getTodosOfDay for many days.
+	 */
+	getTodosByDay(
+		includeCompleted: boolean = false,
+		includeSubItems: boolean = false
+	): Map<number, Todo[]> {
+		let result = new Map<number, Todo[]>()
+		let todoListsByUuid = new Map<string, TodoList>()
+
+		for (let todoList of this.allTodoLists) {
+			todoListsByUuid.set(todoList.uuid, todoList)
+		}
+
+		for (let todo of this.allTodos) {
+			if (!includeCompleted && todo.completed) continue
+
+			let parent: Todo | TodoList = todo
+
+			if (includeSubItems && todo.list != null) {
+				// Get the top parent list of the todo
+				let root = this.findRootTodoList(todo.list, todoListsByUuid)
+				if (root != null) parent = root
+			}
+
+			if (parent.time == null) continue
+
+			let key = this.getDayKey(DateTime.fromSeconds(parent.time))
+			let todos = result.get(key)
+
+			if (todos == null) {
+				result.set(key, [todo])
+			} else {
+				todos.push(todo)
+			}
+		}
+
+		return result
+	}
+
+	private findRootTodoList(
+		listUuid: string,
+		todoListsByUuid: Map<string, TodoList>
+	): TodoList {
+		let current = todoListsByUuid.get(listUuid)
+		let visited = new Set<string>()
+
+		while (current != null && current.list != null) {
+			// Protect against cyclic references
+			if (visited.has(current.uuid)) return null
+			visited.add(current.uuid)
+
+			current = todoListsByUuid.get(current.list)
+		}
+
+		return current ?? null
+	}
+
 	getTodosOfDay(
 		day: DateTime,
 		includeCompleted: boolean = false,

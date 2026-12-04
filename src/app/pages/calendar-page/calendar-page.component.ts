@@ -9,6 +9,8 @@ import {
 	faArrowRight as faArrowRightLight
 } from "@fortawesome/pro-light-svg-icons"
 import { CalendarWeekData, CalendarMonthData } from "src/app/types"
+import { Appointment } from "src/app/models/Appointment"
+import { Todo } from "src/app/models/Todo"
 import { monthLabelFormat } from "src/app/constants"
 
 @Component({
@@ -35,6 +37,10 @@ export class CalendarPageComponent {
 	loadNextMonthAgain: boolean = false
 	todayLabelMobile: HTMLElement = null
 	monthAddedTimeoutRunning: boolean = false
+	appointmentsByDay = new Map<number, Appointment[]>()
+	todosByDay = new Map<number, Todo[]>()
+	scrollListener: () => void = null
+	scrollTopListener: () => void = null
 
 	@ViewChild("container")
 	container: ElementRef<HTMLDivElement>
@@ -52,6 +58,11 @@ export class CalendarPageComponent {
 			this.dataService.loadTodos(),
 			this.dataService.loadTodoLists()
 		])
+
+		// Group the appointments and todos by day once,
+		// instead of iterating over all items for every single day
+		this.appointmentsByDay = this.dataService.getAppointmentsByDay()
+		this.todosByDay = this.dataService.getTodosByDay(false, true)
 
 		let params = this.activatedRoute.snapshot.params
 		let year = Number(params.year)
@@ -76,7 +87,7 @@ export class CalendarPageComponent {
 			m.date.hasSame(this.currentDate, "month")
 		)
 
-		this.dataService.contentContainer.addEventListener("scroll", () => {
+		this.scrollListener = () => {
 			const distance = 2000
 			let scrollTop = this.dataService.contentContainer.scrollTop
 			let scrollEnd =
@@ -94,11 +105,15 @@ export class CalendarPageComponent {
 				// Bottom scroll position
 				this.loadNextMonth()
 			}
-		})
+		}
 
-		window.addEventListener("calendarpage-scrolltop", () => {
-			this.scrollToCurrentDate(true)
-		})
+		this.dataService.contentContainer.addEventListener(
+			"scroll",
+			this.scrollListener
+		)
+
+		this.scrollTopListener = () => this.scrollToCurrentDate(true)
+		window.addEventListener("calendarpage-scrolltop", this.scrollTopListener)
 	}
 
 	async ngAfterViewInit() {
@@ -106,7 +121,19 @@ export class CalendarPageComponent {
 	}
 
 	ngOnDestroy() {
-		window.removeAllListeners("calendarpage-scrolltop")
+		if (this.scrollListener != null) {
+			this.dataService.contentContainer?.removeEventListener(
+				"scroll",
+				this.scrollListener
+			)
+		}
+
+		if (this.scrollTopListener != null) {
+			window.removeEventListener(
+				"calendarpage-scrolltop",
+				this.scrollTopListener
+			)
+		}
 	}
 
 	@HostListener("window:keydown", ["$event"])
@@ -246,9 +273,9 @@ export class CalendarPageComponent {
 					locale: this.dataService.locale
 				})
 				let isToday = today.hasSame(currentDate, "day")
-				let appointments =
-					this.dataService.getAppointmentsOfDay(currentDate)
-				let todos = this.dataService.getTodosOfDay(currentDate, false, true)
+				let dayKey = this.dataService.getDayKey(currentDate)
+				let appointments = this.appointmentsByDay.get(dayKey) ?? []
+				let todos = this.todosByDay.get(dayKey) ?? []
 
 				currentWeek.days.push({
 					id,
