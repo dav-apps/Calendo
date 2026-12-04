@@ -52,10 +52,6 @@ export class UserPageComponent {
 		Dav.ShowLoginPage(environment.apiKey, window.location.origin)
 	}
 
-	navigateToSignupPage() {
-		Dav.ShowSignupPage(environment.apiKey, window.location.origin)
-	}
-
 	showLogoutDialog() {
 		this.logoutDialog.show()
 	}
