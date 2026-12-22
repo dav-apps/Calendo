@@ -69,9 +69,9 @@
 
 			<p class="plan-label">
 				{{
-					dataService.dav.user.Plan == 0
+					dataService.dav.user.Plan == Plan.Free
 						? locale.planFree
-						: dataService.dav.user.Plan == 1
+						: dataService.dav.user.Plan == Plan.Plus
 						? locale.planPlus
 						: locale.planPro
 				}}

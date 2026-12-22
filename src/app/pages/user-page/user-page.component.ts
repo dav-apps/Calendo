@@ -1,6 +1,6 @@
 import { Component, ViewChild, ChangeDetectionStrategy } from "@angular/core"
 import { faRotate, faLock, faBellRing } from "@fortawesome/pro-light-svg-icons"
-import { Dav } from "dav-js"
+import { Dav, Plan } from "dav-js"
 import { LogoutDialogComponent } from "src/app/dialogs/logout-dialog/logout-dialog.component"
 import { DataService } from "src/app/services/data-service"
 import { LocalizationService } from "src/app/services/localization-service"
@@ -15,6 +15,7 @@ import { environment } from "src/environments/environment"
 })
 export class UserPageComponent {
 	locale = this.localizationService.locale.userPage
+	Plan = Plan
 	faRotate = faRotate
 	faLock = faLock
 	faBellRing = faBellRing
